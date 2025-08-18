@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Trip 2025</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+        /* Default Theme Variables */
+        :root, body.theme-default {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --highlight-color: #ef4444;
+            --background-color: #f3f4f6;
+            --card-background: #ffffff;
+            --border-color: #e5e7eb;
+            --text-color: #1f2937;
+            --hotel-info-bg: #e3f2fd;
+        }
+
+        /* Dark Theme Variables */
+        body.theme-dark {
+            --primary-color: #60a5fa;
+            --secondary-color: #34d399;
+            --highlight-color: #fca5a5;
+            --background-color: #1f2937;
+            --card-background: #374151;
+            --border-color: #4b5563;
+            --text-color: #f3f4f6;
+            --hotel-info-bg: #4b5563;
+        }
+
+        /* Pink Theme Variables */
+        body.theme-pink {
+            --primary-color: #ec4899;
+            --secondary-color: #a855f7;
+            --highlight-color: #fca5a5;
+            --background-color: #ffe4e6;
+            --card-background: #fdf2f8;
+            --border-color: #fbcfe8;
+            --text-color: #3b0764;
+            --hotel-info-bg: #f9a8d4;
+        }
+
+        /* Purple Theme Variables */
+        body.theme-purple {
+            --primary-color: #6d28d9;
+            --secondary-color: #f59e0b;
+            --highlight-color: #be185d;
+            --background-color: #f3e8ff;
+            --card-background: #faf5ff;
+            --border-color: #c4b5fd;
+            --text-color: #4c1d95;
+            --hotel-info-bg: #d8b4fe;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            margin: 0;
+            padding-bottom: 70px; /* Space for the navigation bar */
+            transition: background-color 0.5s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        header p {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 1rem auto;
+            padding: 0 1rem;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Loading spinner styles */
+        .loading-spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            z-index: 2000;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Edit and Theme switcher styles */
+        .top-right-controls {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            z-index: 1000;
+            align-items: center;
+        }
+        
+        /* New: All show/hide button */
+        .all-toggle-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem; /* Space below the button */
+        }
+        
+        .all-toggle-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .edit-btn, .save-btn, .theme-toggle-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .edit-btn:hover, .save-btn:hover, .theme-toggle-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 0.5rem;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .theme-switcher.hidden {
+            opacity: 0;
+            visibility: hidden;
+            width: 0;
+        }
+
+        .theme-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .theme-btn.active {
+            border: 2px solid var(--primary-color);
+            transform: scale(1.1);
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+
+        #theme-default { background-color: #3b82f6; }
+        #theme-dark { background-color: #374151; }
+        #theme-pink { background-color: #ec4899; }
+        #theme-purple { background-color: #6d28d9; }
+
+        [contenteditable="true"] {
+            border: 2px dashed var(--primary-color);
+            padding: 0.75rem;
+            border-radius: 8px;
+            background-color: var(--hotel-info-bg);
+        }
+
+        [contenteditable="true"]:focus {
+            outline: none;
+            box-shadow: 0 0 8px var(--primary-color);
+        }
+
+        /* Custom Message Box styles */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* --- Fixed Bottom Navigation Bar --- */
+        .bottom-nav-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transform: translateY(0);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .bottom-nav-container.hidden-nav {
+            transform: translateY(100%);
+        }
+
+        .bottom-nav {
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: var(--card-background);
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .nav-btn .icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+        }
+        
+        /* New: Hide/Show nav button */
+        .toggle-nav-btn {
+            position: absolute;
+            bottom: 60px; /* Position above the nav bar */
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .toggle-nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Content Sections --- */
+        .trip-plan {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .trip-plan.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* New: Container for the all-toggle button */
+        .section-header-with-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-top: 1rem;
+            font-weight: 600;
+        }
+
+        .hotel-info {
+            background-color: var(--hotel-info-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--primary-color);
+            font-size: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.5s ease;
+        }
+
+        .important-highlight {
+            background-color: #ffebeb;
+            border-left: 5px solid var(--highlight-color);
+        }
+
+        .daily-plan {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .day-card {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid var(--secondary-color);
+            transition: transform 0.3s ease, background-color 0.5s ease;
+        }
+
+        .day-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .day-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .day-card-header h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--primary-color);
+        }
+
+        .day-card.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .day-card-content {
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            max-height: 1000px;
+        }
+
+        .day-card.collapsed .day-card-content {
+            max-height: 0;
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .day-card-content > p, .day-card-content > ul {
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 0.75rem;
+        }
+
+        .day-card-content ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0.75rem 0 0;
+        }
+
+        .day-card-content li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            font-size: 0.95rem;
+        }
+
+        .day-card-content li:before {
+            content: "✅";
+            margin-right: 0.75rem;
+            color: var(--secondary-color);
+            font-size: 1em;
+        }
+
+        .checklist-section, .comparison-section {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: background-color 0.5s ease;
+        }
+
+        /* --- Table styles compatible with Edge --- */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-container table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--border-color);
+        }
+
+        /* Sticky columns for Checklist table */
+        /* Edge compatibility fix: use specific selectors for sticky columns */
+        .checklist-section th:nth-child(1),
+        .checklist-section td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            z-index: 5;
+            background-color: var(--primary-color);
+            color: white;
+            min-width: 100px;
+        }
+        .checklist-section td:nth-child(1) {
+            background-color: var(--card-background);
+            color: var(--text-color);
+        }
+        .checklist-section tr:nth-child(even) td:nth-child(1) {
+            background-color: var(--border-color);
+        }
+
+        .checklist-section th:nth-child(2),
+        .checklist-section td:nth-child(2) {
+            position: sticky;
+            left: 100px;
+            z-index: 4;
+            background-color: var(--primary-color);
+            color: white;
+            min-width: 100px;
+        }
+        .checklist-section td:nth-child(2) {
+            background-color: var(--card-background);
+            color: var(--text-color);
+        }
+        .checklist-section tr:nth-child(even) td:nth-child(2) {
+            background-color: var(--border-color);
+        }
+
+        /* Comparison table styles */
+        .comparison-table .table-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .comparison-table table {
+            min-width: 650px;
+        }
+
+        .comparison-table th {
+            text-align: center;
+        }
+
+        .comparison-table td {
+            vertical-align: top;
+            white-space: normal;
+        }
+        .comparison-table h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        .comparison-table ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .comparison-table li {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* --- Tablet and Desktop styles --- */
+        @media (min-width: 768px) {
+            header h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .daily-plan { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .day-card { padding: 2rem; }
+            .day-card h3 { font-size: 1.5rem; }
+            .day-card li { font-size: 1.1rem; }
+            .table-container table { font-size: 1rem; }
+            .checklist-section th:nth-child(1), .checklist-section td:nth-child(1) { min-width: auto; }
+            .checklist-section th:nth-child(2), .checklist-section td:nth-child(2) { min-width: auto; }
+            body { padding-bottom: 0; }
+        }
+
+        @media (min-width: 1024px) {
+            .daily-plan { grid-template-columns: repeat(3, 1fr); }
+            .comparison-table .table-container table {
+                 min-width: initial;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-spinner"></div>
+    <div id="message-box" class="message-box"></div>
+    <div class="top-right-controls">
+        <button id="themeToggleBtn" class="theme-toggle-btn">👁️</button>
+        <div class="theme-switcher hidden">
+            <button id="theme-default" class="theme-btn active" data-theme="default" title="Default"></button>
+            <button id="theme-dark" class="theme-btn" data-theme="dark" title="Dark Mode"></button>
+            <button id="theme-pink" class="theme-btn" data-theme="pink" title="Pink Theme"></button>
+            <button id="theme-purple" class="theme-btn" data-theme="purple" title="Purple Theme"></button>
+        </div>
+        <button id="editBtn" class="edit-btn">แก้ไข</button>
+        <button id="saveBtn" class="save-btn" style="display: none;">บันทึก</button>
+    </div>
+
+    <header>
+        <h1 id="headerTitle" contenteditable="false">แผนเที่ยว Japan Trip 20251.</h1>
+        <p id="headerSubtitle" contenteditable="false">ทริปโตเกียว 8 วัน 7 คืน พร้อมสองตัวเลือกที่ปรับมาเพื่อคุณ</p>
+    </header>
+
+    <main id="mainContent">
+
+        <!-- Trip Plan Sections -->
+        <section id="option1" class="trip-plan active">
+            <div class="section-header-with-toggle">
+                <h2 class="section-title" contenteditable="false">Option 1: 12-19 ต.ค.</h2>
+                <button id="toggleAllOption1" class="all-toggle-btn">แสดงทั้งหมด</button>
+            </div>
+            <img src="https://placehold.co/800x200/3b82f6/ffffff?text=Tokyo+Travel" alt="Tokyo Travel Image">
+            <div id="option1Content" contenteditable="false">
+                <div class="hotel-info important-highlight">
+                    <strong>ช่วงประชุม:</strong> พัก Ochanomizu Inn<br>
+                    <strong>ช่วงเที่ยว:</strong> พัก APA Hotel Asakusa (Tawaramachi-Ekimae)
+                </div>
+                <div class="daily-plan">
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 0 | 12 ต.ค. (ส.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p><strong>23:00</strong> ✈️ BKK → NRT (ค้างบนเครื่อง)</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 1 | 13 ต.ค. (อา)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>ถึงเช้า → เข้าเมือง → Check-in Ochanomizu Inn → เดินชิลล์ Akihabara</p>
+                            <ul>
+                                <li><strong>ถึง NRT</strong>: 07:00 ตม./กระเป๋า → ซื้อ Suica ¥5,000</li>
+                                <li><strong>เข้าเมือง</strong>: Keisei Skyliner → Keisei Ueno → Taxi 10-15 นาทีสู่ Ochanomizu Inn (ฝากกระเป๋า)</li>
+                                <li><strong>Akihabara</strong>: เดินจากโรงแรม ~10 นาที, Yodobashi Akiba, Animate, Mandarake</li>
+                                <li><strong>มื้ออาหาร</strong>: Ichiran Ramen, Gyudon (Sukiya/Yoshinoya)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 2 | 14 ต.ค. (จ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>🎢 <strong>Tokyo Disneyland (Weekday)</strong></p>
+                            <ul>
+                                <li><strong>การเดินทาง</strong>: JR Ochanomizu → JR Tokyo (Keiyo Line) → Maihama</li>
+                                <li><strong>ไฮไลต์</strong>: Pooh’s Hunny Hunt, Big Thunder Mountain, Space Mountain</li>
+                                <li><strong>มื้ออาหาร</strong>: Queen of Hearts Banquet Hall, ป๊อปคอร์นพิเศษ</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 3 | 15 ต.ค. (อ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>🧙‍♂️ <strong>Harry Potter Studio Tour (Weekday)</strong></p>
+                            <ul>
+                                <li><strong>การเดินทาง</strong>: JR Ochanomizu → Ikebukuro (Seibu Line) → Toshimaen</li>
+                                <li><strong>ไฮไลต์</strong>: Great Hall, Diagon Alley, Hogwarts Express</li>
+                                <li><strong>มื้ออาหาร</strong>: Butterbeer, Fish & Chips</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 4 | 16 ต.ค. (พ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Kanda Myojin Shrine, Ochanomizu Guitar Street</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 5 | 17 ต.ค. (พฤ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Akihabara Electric Town (กาชาปอง, ฟิกเกอร์)</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 6 | 18 ต.ค. (ศ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>Asakusa Sensoji + Nakamise → ย้ายโรงแรมไป APA Asakusa</p>
+                            <ul>
+                                <li><strong>เช็กเอาต์</strong>: Ochanomizu Inn</li>
+                                <li><strong>การเดินทาง</strong>: เดินไป Suehirocho (Ginza Line) → Asakusa</li>
+                                <li><strong>ไฮไลต์</strong>: Kaminarimon, Hozomon, สวนหลังวิหาร</li>
+                                <li><strong>มื้ออาหาร</strong>: เมลอนปัง, ningyo-yaki, croquette</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 7 | 19 ต.ค. (ส.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>Ueno/Ameyoko → กลับไทย (บ่าย)</p>
+                            <ul>
+                                <li><strong>Ueno/Ameyoko</strong>: เดินจาก Tawaramachi (Ginza Line) → Ueno</li>
+                                <li><strong>ของฝาก</strong>: KitKat, ชาเขียว, Wasabi snacks</li>
+                                <li><strong>มื้ออาหาร</strong>: Sushi Zanmai, ข้าวหน้าปลาดิบ</li>
+                                <li><strong>กลับไทย</strong>: เช็กเอาต์ APA → Ginza Line → Keisei Ueno → Skyliner → NRT</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="option2" class="trip-plan">
+            <div class="section-header-with-toggle">
+                <h2 class="section-title" contenteditable="false">Option 2: 14-22 ต.ค.</h2>
+                <button id="toggleAllOption2" class="all-toggle-btn">แสดงทั้งหมด</button>
+            </div>
+            <img src="https://placehold.co/800x200/10b981/ffffff?text=Harry+Potter+Studio+Tour" alt="Harry Potter Studio Tour Image">
+            <div id="option2Content" contenteditable="false">
+                <div class="hotel-info important-highlight">
+                    <strong>ช่วงประชุม:</strong> พัก Ochanomizu Inn<br>
+                    <strong>ช่วงเที่ยว:</strong> พัก APA Hotel Asakusa (Tawaramachi-Ekimae)
+                </div>
+                <div class="daily-plan">
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 0 | 14 ต.ค. (จ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p><strong>23:00</strong> ✈️ BKK → HND (ค้างบนเครื่อง)</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 1 | 15 ต.ค. (อ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>ถึงเช้า → เข้าเมือง → Check-in Ochanomizu Inn → เดินชิลล์ Akihabara</p>
+                            <ul>
+                                <li><strong>ถึง HND</strong>: 07:00 ตม./กระเป๋า → ซื้อ Suica ¥5,000</li>
+                                <li><strong>เข้าเมือง</strong>: Tokyo Monorail → Hamamatsucho → JR Yamanote Line → Kanda/Ochanomizu (ฝากกระเป๋า)</li>
+                                <li><strong>Akihabara</strong>: เดินจากโรงแรม ~10 นาที, Yodobashi Akiba, Animate, Mandarake</li>
+                                <li><strong>มื้ออาหาร</strong>: Ichiran Ramen, Gyudon (Sukiya/Yoshinoya)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 2 | 16 ต.ค. (พ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Kanda Myojin Shrine, Ochanomizu Guitar Street</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 3 | 17 ต.ค. (พฤ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Akihabara Electric Town (กาชาปอง, ฟิกเกอร์)</p>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 4 | 18 ต.ค. (ศ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>Asakusa Sensoji + Nakamise → ย้ายโรงแรมไป APA Asakusa</p>
+                            <ul>
+                                <li><strong>เช็กเอาต์</strong>: Ochanomizu Inn</li>
+                                <li><strong>การเดินทาง</strong>: เดินไป Suehirocho (Ginza Line) → Asakusa</li>
+                                <li><strong>ไฮไลต์</strong>: Kaminarimon, Hozomon, สวนหลังวิหาร</li>
+                                <li><strong>มื้ออาหาร</strong>: เมลอนปัง, ningyo-yaki, croquette</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 5 | 19 ต.ค. (ส.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>🎢 <strong>Tokyo Disneysea (Weekend)</strong></p>
+                            <ul>
+                                <li><strong>การเดินทาง</strong>: เดินไป Asakusa (Ginza Line) → Ueno → Keisei Ueno → Maihama</li>
+                                <li><strong>ไฮไลต์</strong>: Journey to the Center of the Earth, Tower of Terror</li>
+                                <li><strong>มื้ออาหาร</strong>: Gyoza Dog, Little Green Dumplings</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 6 | 20 ต.ค. (อา)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>Ueno Park, Tokyo National Museum, Ameyoko (ของฝาก)</p>
+                            <ul>
+                                <li><strong>การเดินทาง</strong>: Ginza Line → Ueno</li>
+                                <li><strong>ของฝาก</strong>: KitKat, ชาเขียว, Wasabi snacks</li>
+                                <li><strong>มื้ออาหาร</strong>: Sushi Zanmai, ข้าวหน้าปลาดิบ</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 7 | 21 ต.ค. (จ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>Shinjuku Gyoen, Shibuya Crossing, Harajuku</p>
+                            <ul>
+                                <li><strong>Shinjuku Gyoen</strong>: Shinjuku Gyoemmae (Marunouchi Line)</li>
+                                <li><strong>Shibuya</strong>: Shinjuku → Shibuya (JR Yamanote Line)</li>
+                                <li><strong>Harajuku</strong>: เดินจาก Shibuya หรือ JR Yamanote Line → Harajuku</li>
+                                <li><strong>มื้ออาหาร</strong>: Kaiten Sushi, Crepes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="day-card collapsed">
+                        <div class="day-card-header">
+                            <h3>Day 8 | 22 ต.ค. (อ.)</h3>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                        <div class="day-card-content">
+                            <p>กลับไทย</p>
+                            <ul>
+                                <li><strong>กลับไทย</strong>: เช็กเอาต์ APA → Asakusa (Ginza Line) → Ueno → Keikyu Line → HND</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Checklist and Comparison Table Sections -->
+        <section id="checklist" class="trip-plan">
+            <h2 class="section-title" contenteditable="false">รายการเตรียมตัว</h2>
+            <div id="checklistContent" contenteditable="false">
+                <div class="checklist-section">
+                    <p>รวบรวมของใช้จำเป็นและเอกสารเพื่อการเดินทางที่สะดวกและราบรื่น</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>หัวข้อ</th>
+                                    <th>รายการ</th>
+                                    <th>รายละเอียด</th>
+                                    <th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Checklist items will be inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="trip-plan">
+            <h2 class="section-title" contenteditable="false">ตารางเปรียบเทียบ</h2>
+            <div id="comparisonContent" contenteditable="false">
+                <div class="comparison-section comparison-table">
+                    <p>เปรียบเทียบความแตกต่างระหว่างสองตัวเลือก เพื่อประกอบการตัดสินใจ</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>รายการ</th>
+                                    <th>Option 1</th>
+                                    <th>Option 2</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Comparison table content will be inserted here by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar Container with toggle button -->
+    <div class="bottom-nav-container">
+        <div id="toggleNavBtn" class="toggle-nav-btn">▼</div>
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-target="option1">
+                <span class="icon">�🇵</span>
+                <span class="label">Option 1</span>
+            </button>
+            <button class="nav-btn" data-target="option2">
+                <span class="icon">🪄</span>
+                <span class="label">Option 2</span>
+            </button>
+            <button class="nav-btn" data-target="checklist">
+                <span class="icon">📋</span>
+                <span class="label">Checklist</span>
+            </button>
+            <button class="nav-btn" data-target="comparison">
+                <span class="icon">📊</span>
+                <span class="label">เปรียบเทียบ</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // --- Data Definitions ---
+        const tripData = {
+            "title": "แผนเที่ยว Japan Trip 20251.",
+            "subtitle": "ทริปโตเกียว 8 วัน 7 คืน พร้อมสองตัวเลือกที่ปรับมาเพื่อคุณ",
+            "options": {
+                "option1": {
+                    "image": "https://placehold.co/800x200/3b82f6/ffffff?text=Tokyo+Travel",
+                    "hotel_info": "<strong>ช่วงประชุม:</strong> พัก Ochanomizu Inn<br> <strong>ช่วงเที่ยว:</strong> พัก APA Hotel Asakusa (Tawaramachi-Ekimae)",
+                    "daily_plan": [
+                        { "day": "Day 0 | 12 ต.ค. (ส.)", "content": "<p><strong>23:00</strong> ✈️ BKK → NRT (ค้างบนเครื่อง)</p>" },
+                        {
+                            "day": "Day 1 | 13 ต.ค. (อา)",
+                            "content": "<p>ถึงเช้า → เข้าเมือง → Check-in Ochanomizu Inn → เดินชิลล์ Akihabara</p><ul><li><strong>ถึง NRT</strong>: 07:00 ตม./กระเป๋า → ซื้อ Suica ¥5,000</li><li><strong>เข้าเมือง</strong>: Keisei Skyliner → Keisei Ueno → Taxi 10-15 นาทีสู่ Ochanomizu Inn (ฝากกระเป๋า)</li><li><strong>Akihabara</strong>: เดินจากโรงแรม ~10 นาที, Yodobashi Akiba, Animate, Mandarake</li><li><strong>มื้ออาหาร</strong>: Ichiran Ramen, Gyudon (Sukiya/Yoshinoya)</li></ul>"
+                        },
+                        {
+                            "day": "Day 2 | 14 ต.ค. (จ.)",
+                            "content": "<p>🎢 <strong>Tokyo Disneyland (Weekday)</strong></p><ul><li><strong>การเดินทาง</strong>: JR Ochanomizu → JR Tokyo (Keiyo Line) → Maihama</li><li><strong>ไฮไลต์</strong>: Pooh’s Hunny Hunt, Big Thunder Mountain, Space Mountain</li><li><strong>มื้ออาหาร</strong>: Queen of Hearts Banquet Hall, ป๊อปคอร์นพิเศษ</li></ul>"
+                        },
+                        {
+                            "day": "Day 3 | 15 ต.ค. (อ.)",
+                            "content": "<p>🧙‍♂️ <strong>Harry Potter Studio Tour (Weekday)</strong></p><ul><li><strong>การเดินทาง</strong>: JR Ochanomizu → Ikebukuro (Seibu Line) → Toshimaen</li><li><strong>ไฮไลต์</strong>: Great Hall, Diagon Alley, Hogwarts Express</li><li><strong>มื้ออาหาร</strong>: Butterbeer, Fish & Chips</li></ul>"
+                        },
+                        { "day": "Day 4 | 16 ต.ค. (พ.)", "content": "<p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Kanda Myojin Shrine, Ochanomizu Guitar Street</p>" },
+                        { "day": "Day 5 | 17 ต.ค. (พฤ.)", "content": "<p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Akihabara Electric Town (กาชาปอง, ฟิกเกอร์)</p>" },
+                        {
+                            "day": "Day 6 | 18 ต.ค. (ศ.)",
+                            "content": "<p>Asakusa Sensoji + Nakamise → ย้ายโรงแรมไป APA Asakusa</p><ul><li><strong>เช็กเอาต์</strong>: Ochanomizu Inn</li><li><strong>การเดินทาง</strong>: เดินไป Suehirocho (Ginza Line) → Asakusa</li><li><strong>ไฮไลต์</strong>: Kaminarimon, Hozomon, สวนหลังวิหาร</li><li><strong>มื้ออาหาร</strong>: เมลอนปัง, ningyo-yaki, croquette</li></ul>"
+                        },
+                        {
+                            "day": "Day 7 | 19 ต.ค. (ส.)",
+                            "content": "<p>Ueno/Ameyoko → กลับไทย (บ่าย)</p><ul><li><strong>Ueno/Ameyoko</strong>: เดินจาก Tawaramachi (Ginza Line) → Ueno</li><li><strong>ของฝาก</strong>: KitKat, ชาเขียว, Wasabi snacks</li><li><strong>มื้ออาหาร</strong>: Sushi Zanmai, ข้าวหน้าปลาดิบ</li><li><strong>กลับไทย</strong>: เช็กเอาต์ APA → Ginza Line → Keisei Ueno → Skyliner → NRT</li></ul>"
+                        }
+                    ]
+                },
+                "option2": {
+                    "image": "https://placehold.co/800x200/10b981/ffffff?text=Harry+Potter+Studio+Tour",
+                    "hotel_info": "<strong>ช่วงประชุม:</strong> พัก Ochanomizu Inn<br> <strong>ช่วงเที่ยว:</strong> พัก APA Hotel Asakusa (Tawaramachi-Ekimae)",
+                    "daily_plan": [
+                        { "day": "Day 0 | 14 ต.ค. (จ.)", "content": "<p><strong>23:00</strong> ✈️ BKK → HND (ค้างบนเครื่อง)</p>" },
+                        {
+                            "day": "Day 1 | 15 ต.ค. (อ.)",
+                            "content": "<p>ถึงเช้า → เข้าเมือง → Check-in Ochanomizu Inn → เดินชิลล์ Akihabara</p><ul><li><strong>ถึง HND</strong>: 07:00 ตม./กระเป๋า → ซื้อ Suica ¥5,000</li><li><strong>เข้าเมือง</strong>: Tokyo Monorail → Hamamatsucho → JR Yamanote Line → Kanda/Ochanomizu (ฝากกระเป๋า)</li><li><strong>Akihabara</strong>: เดินจากโรงแรม ~10 นาที, Yodobashi Akiba, Animate, Mandarake</li><li><strong>มื้ออาหาร</strong>: Ichiran Ramen, Gyudon (Sukiya/Yoshinoya)</li></ul>"
+                        },
+                        { "day": "Day 2 | 16 ต.ค. (พ.)", "content": "<p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Kanda Myojin Shrine, Ochanomizu Guitar Street</p>" },
+                        { "day": "Day 3 | 17 ต.ค. (พฤ.)", "content": "<p>วันประชุม → ครอบครัวเดินรอบโรงแรม: Akihabara Electric Town (กาชาปอง, ฟิกเกอร์)</p>" },
+                        {
+                            "day": "Day 4 | 18 ต.ค. (ศ.)",
+                            "content": "<p>Asakusa Sensoji + Nakamise → ย้ายโรงแรมไป APA Asakusa</p><ul><li><strong>เช็กเอาต์</strong>: Ochanomizu Inn</li><li><strong>การเดินทาง</strong>: เดินไป Suehirocho (Ginza Line) → Asakusa</li><li><strong>ไฮไลต์</strong>: Kaminarimon, Hozomon, สวนหลังวิหาร</li><li><strong>มื้ออาหาร</strong>: เมลอนปัง, ningyo-yaki, croquette</li></ul>"
+                        },
+                        {
+                            "day": "Day 5 | 19 ต.ค. (ส.)",
+                            "content": "<p>🎢 <strong>Tokyo Disneysea (Weekend)</strong></p><ul><li><strong>การเดินทาง</strong>: เดินไป Asakusa (Ginza Line) → Ueno → Keisei Ueno → Maihama</li><li><strong>ไฮไลต์</strong>: Journey to the Center of the Earth, Tower of Terror</li><li><strong>มื้ออาหาร</strong>: Gyoza Dog, Little Green Dumplings</li></ul>"
+                        },
+                        {
+                            "day": "Day 6 | 20 ต.ค. (อา)",
+                            "content": "<p>Ueno Park, Tokyo National Museum, Ameyoko (ของฝาก)</p><ul><li><strong>การเดินทาง</strong>: Ginza Line → Ueno</li><li><strong>ของฝาก</strong>: KitKat, ชาเขียว, Wasabi snacks</li><li><strong>มื้ออาหาร</strong>: Sushi Zanmai, ข้าวหน้าปลาดิบ</li></ul>"
+                        },
+                        {
+                            "day": "Day 7 | 21 ต.ค. (จ.)",
+                            "content": "<p>Shinjuku Gyoen, Shibuya Crossing, Harajuku</p><ul><li><strong>Shinjuku Gyoen</strong>: Shinjuku Gyoemmae (Marunouchi Line)</li><li><strong>Shibuya</strong>: Shinjuku → Shibuya (JR Yamanote Line)</li><li><strong>Harajuku</strong>: เดินจาก Shibuya หรือ JR Yamanote Line → Harajuku</li><li><strong>มื้ออาหาร</strong>: Kaiten Sushi, Crepes</li></ul>"
+                        },
+                        {
+                            "day": "Day 8 | 22 ต.ค. (อ.)",
+                            "content": "<p>กลับไทย</p><ul><li><strong>กลับไทย</strong>: เช็กเอาต์ APA → Asakusa (Ginza Line) → Ueno → Keikyu Line → HND</li></ul>"
+                        }
+                    ]
+                }
+            },
+            "checklist": [
+                { "item": "หนังสือเดินทาง", "detail": "ตรวจสอบวันหมดอายุ", "status": "✅" },
+                { "item": "ตั๋วเครื่องบิน", "detail": "ปริ้นท์ตั๋ว หรือเตรียม E-ticket", "status": "✅" },
+                { "item": "ตั๋วเข้าสถานที่", "detail": "Disneyland/Harry Potter", "status": "✅" },
+                { "item": "เสื้อผ้า", "detail": "เตรียมเสื้อกันหนาว", "status": "✅" },
+                { "item": "เงินเยน", "detail": "แลกเงินไปให้พอ", "status": "✅" },
+                { "item": "กระเป๋าเดินทาง", "detail": "จัดของตามรายการ", "status": "✅" },
+                { "item": "บัตรเครดิต", "detail": "แจ้งธนาคารเพื่อใช้งานในต่างประเทศ", "status": "✅" },
+                { "item": "ปลั๊กแปลง", "detail": "ญี่ปุ่นใช้แบบ A", "status": "✅" },
+                { "item": "พาวเวอร์แบงค์", "detail": "เตรียมไว้ใช้ระหว่างวัน", "status": "✅" },
+                { "item": "ซิม/Pocket WiFi", "detail": "ซื้อล่วงหน้าหรือเช่าที่สนามบิน", "status": "✅" },
+                { "item": "เอกสารบริษัท", "detail": "สำหรับเข้าร่วมประชุม", "status": "✅" }
+            ],
+            "comparison": [
+                {
+                    "item": "วันที่เดินทาง",
+                    "option1": "12-19 ต.ค. (8 วัน 7 คืน)",
+                    "option2": "14-22 ต.ค. (9 วัน 8 คืน)"
+                },
+                {
+                    "item": "ช่วงวันหยุด",
+                    "option1": "ไม่มีวันหยุดในญี่ปุ่น",
+                    "option2": "มีวันหยุดในญี่ปุ่น 2 วัน (19, 20 ต.ค.)"
+                },
+                {
+                    "item": "จุดเด่น",
+                    "option1": "คนน้อยกว่าในช่วงวันธรรมดา (Disneyland/Harry Potter)",
+                    "option2": "เที่ยวได้นานกว่า, เที่ยวโตเกียวเต็มวันมากขึ้น"
+                },
+                {
+                    "item": "ข้อควรระวัง",
+                    "option1": "ไม่มี",
+                    "option2": "สถานที่ท่องเที่ยวช่วงวันหยุดคนจะเยอะมาก (Disneysea)"
+                }
+            ]
+        };
+
+        let isEditMode = false;
+        const mainContent = document.getElementById('mainContent');
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const editBtn = document.getElementById('editBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeSwitcher = document.querySelector('.theme-switcher');
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const loadingSpinner = document.querySelector('.loading-spinner');
+        const messageBox = document.getElementById('message-box');
+        
+        // New elements
+        const toggleNavBtn = document.getElementById('toggleNavBtn');
+        const bottomNavContainer = document.querySelector('.bottom-nav-container');
+        const toggleAllOption1Btn = document.getElementById('toggleAllOption1');
+        const toggleAllOption2Btn = document.getElementById('toggleAllOption2');
+
+        // --- Utility Functions ---
+
+        function showMessage(message, duration = 3000) {
+            messageBox.textContent = message;
+            messageBox.classList.add('show');
+            setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        function createComparisonTable() {
+            const tableBody = document.querySelector('#comparisonContent table tbody');
+            tableBody.innerHTML = ''; // Clear existing content
+            tripData.comparison.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><h4>${row.item}</h4></td>
+                    <td>${row.option1}</td>
+                    <td>${row.option2}</td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function createChecklistTable() {
+            const tableBody = document.querySelector('#checklistContent table tbody');
+            tableBody.innerHTML = ''; // Clear existing content
+            tripData.checklist.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${row.item}</td>
+                    <td>${row.detail}</td>
+                    <td>${row.status}</td>
+                    <td></td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function toggleContent(card) {
+            card.classList.toggle('collapsed');
+            const content = card.querySelector('.day-card-content');
+            const icon = card.querySelector('.toggle-icon');
+            if (card.classList.contains('collapsed')) {
+                content.style.maxHeight = '0';
+                icon.textContent = '▼';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.textContent = '▲';
+            }
+        }
+        
+        // New: Function to toggle all day cards in a section
+        function toggleAllDayCards(optionId) {
+            const dayCards = document.querySelectorAll(`#${optionId} .day-card`);
+            const allToggleBtn = document.getElementById(`toggleAll${optionId.charAt(0).toUpperCase() + optionId.slice(1)}`);
+            
+            let isAllCollapsed = Array.from(dayCards).every(card => card.classList.contains('collapsed'));
+            
+            dayCards.forEach(card => {
+                const content = card.querySelector('.day-card-content');
+                const icon = card.querySelector('.toggle-icon');
+                if (isAllCollapsed) {
+                    card.classList.remove('collapsed');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.textContent = '▲';
+                } else {
+                    card.classList.add('collapsed');
+                    content.style.maxHeight = '0';
+                    icon.textContent = '▼';
+                }
+            });
+            
+            allToggleBtn.textContent = isAllCollapsed ? 'ซ่อนทั้งหมด' : 'แสดงทั้งหมด';
+        }
+
+        function showSection(targetId) {
+            document.querySelectorAll('.trip-plan').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(targetId).classList.add('active');
+        }
+
+        function applyTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            localStorage.setItem('selectedTheme', theme);
+            // Update active state of theme buttons
+            themeButtons.forEach(btn => {
+                if (btn.dataset.theme === theme) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        function setEditable(isEditable) {
+            const editableElements = document.querySelectorAll('[contenteditable]');
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', isEditable);
+            });
+        }
+
+        function saveData() {
+            isEditMode = false;
+            editBtn.style.display = 'block';
+            saveBtn.style.display = 'none';
+            setEditable(false);
+            showMessage("บันทึกข้อมูลเรียบร้อยแล้ว!");
+            // Here you would implement logic to save data to a database or server
+        }
+
+        function loadData() {
+            loadingSpinner.style.display = 'none';
+            // Load theme from localStorage
+            const savedTheme = localStorage.getItem('selectedTheme');
+            if (savedTheme) {
+                applyTheme(savedTheme);
+            } else {
+                applyTheme('default');
+            }
+            
+            // Load content from tripData
+            document.getElementById('headerTitle').textContent = tripData.title;
+            document.getElementById('headerSubtitle').textContent = tripData.subtitle;
+            createChecklistTable();
+            createComparisonTable();
+        }
+        
+        // --- Event Listeners --
+        
+        function fixLayoutAndListeners() {
+            // Day card click listeners
+            document.querySelectorAll('.day-card-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const card = header.closest('.day-card');
+                    toggleContent(card);
+                });
+            });
+            
+            // New: Toggle All buttons
+            if (toggleAllOption1Btn) {
+                toggleAllOption1Btn.addEventListener('click', () => toggleAllDayCards('option1'));
+            }
+            if (toggleAllOption2Btn) {
+                toggleAllOption2Btn.addEventListener('click', () => toggleAllDayCards('option2'));
+            }
+        }
+        
+        // Navigation bar buttons
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                navButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                const targetId = button.dataset.target;
+                showSection(targetId);
+            });
+        });
+
+        // Edit button
+        editBtn.addEventListener('click', () => {
+            isEditMode = true;
+            editBtn.style.display = 'none';
+            saveBtn.style.display = 'block';
+            setEditable(true);
+            showMessage("เข้าสู่โหมดแก้ไขแล้ว! กรุณาบันทึกเมื่อแก้ไขเสร็จสิ้น");
+        });
+
+        // Save button
+        saveBtn.addEventListener('click', saveData);
+
+        // Theme toggle button
+        themeToggleBtn.addEventListener('click', () => {
+            themeSwitcher.classList.toggle('hidden');
+        });
+
+        // Theme buttons
+        themeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const theme = button.dataset.theme;
+                applyTheme(theme);
+            });
+        });
+        
+        // New: Toggle navigation bar button
+        toggleNavBtn.addEventListener('click', () => {
+            // Toggle the 'hidden-nav' class on the container
+            bottomNavContainer.classList.toggle('hidden-nav');
+            
+            // Change the button text based on the new state
+            if (bottomNavContainer.classList.contains('hidden-nav')) {
+                toggleNavBtn.textContent = '▲';
+            } else {
+                toggleNavBtn.textContent = '▼';
+            }
+        });
+
+        // On window load
+        window.onload = function() {
+            loadData();
+            fixLayoutAndListeners();
+        };
+
+    </script>
+</body>
+</html>
+�
